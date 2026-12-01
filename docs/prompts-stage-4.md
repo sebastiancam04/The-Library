@@ -79,3 +79,80 @@ No source code modifications were required to resolve this issue.
 - The performance baseline remains pending.
 
 ---
+## Commit 22 — JMeter Benchmark Configuration
+
+**Model:** GPT-6.2
+
+**Exact prompt:**
+
+Comencemos con el Commit 22 del Stage 4 de The-Library. Basándonos en el documento refactor.stage-4.pdf, configura el plan de pruebas de Apache JMeter, incorporando los cuatro endpoints REST, los identificadores del CSV y los parámetros de concurrencia.
+
+Explica la configuración de las herramientas y establece un protocolo de medición reproducible.
+
+**Files changed:**
+- docs/bench/library.jmx
+- docs/prompts-stage-4.md
+
+**Objective:**
+
+Configure a reproducible JMeter benchmark plan following the requirements established in refactor.stage-4.pdf.
+
+**Implementation:**
+
+- Installed Apache JMeter 5.6.3.
+- Created the benchmark plan using the JMeter GUI.
+- Configured parameterized concurrency, ramp-up and duration.
+- Configured HTTP Request Defaults and HTTP Header Manager.
+- Added the Accept-Encoding: gzip header.
+- Configured CSV Data Set Config using book-ids.csv.
+- Configured the four required REST endpoints.
+- Enabled HTTP KeepAlive.
+- Added Summary Report and Aggregate Report.
+- Saved the test plan as docs/bench/library.jmx.
+
+**Validation:**
+
+- Apache JMeter 5.6.3.
+- Java 21.0.2.
+- JMX configuration reviewed successfully.
+- JVM heap: -Xms512m -Xmx512m.
+- Benchmark database: 10,000 books.
+- Smoke test: 1 thread, 10 seconds.
+- Total requests: 148.
+- Successful requests: 148.
+- Failed requests: 0.
+- Error rate: 0%.
+- APDEX: 1.000.
+- JTL file generated successfully.
+- HTML dashboard generated successfully.
+
+**Smoke test results:**
+
+| Endpoint | Samples | Average (ms) | p50 (ms) | p95 (ms) | p99 (ms) | RPS | Error rate |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GET /books | 37 | 57.27 | 48.00 | 121.60 | 154.00 | 3.82 | 0% |
+| GET /books/{id} | 37 | 2.78 | 3.00 | 5.20 | 7.00 | 3.87 | 0% |
+| GET /members | 37 | 6.51 | 6.00 | 13.20 | 15.00 | 3.87 | 0% |
+| GET /loans/overdue | 37 | 198.08 | 181.00 | 294.90 | 303.00 | 3.80 | 0% |
+
+**Troubleshooting:**
+
+The initial smoke test returned a 100% error rate because
+the application server was not running.
+
+The problem was diagnosed using jps, Test-NetConnection
+and Invoke-RestMethod.
+
+After starting the application with the benchmark database,
+all 148 requests completed successfully.
+
+**Architectural considerations:**
+
+- No Java source code was modified.
+- No runtime dependencies were introduced.
+- The existing REST and gRPC architecture was preserved.
+- No performance optimization was implemented.
+- Preliminary results were stored outside the repository.
+- Smoke test results are not part of the official baseline.
+
+---
