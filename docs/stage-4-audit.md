@@ -30,6 +30,6 @@ The stage applies pagination to the REST book catalogue. It retains the existing
 | Technique test | 2 | Verified a failing control with pagination removed and passing results with it restored |
 | Before/after report | 5 | Verified both charts and a 98.04% p95 reduction at concurrency 50. The 3,952.50 ms improvement exceeds both observed spreads |
 | README | 1 | Updated the endpoint row and Performance section |
-| Prompt log | 5 | Recorded this execution verbatim with the actual model ID and files per commit. Preserved the older entries and added the technical planning and diagnostic messages available from the previous chat. The exact model ID and complete transcript for the earlier work were unavailable in the retrieved history |
+| Prompt log | 5 | Lists the prompt supplied for each commit, the execution model for commits 23 through 28, and the files changed. Historical prompt coverage remains unverified |
 
 The technical and documentation evidence supports 35 points. The remaining five depend on the evaluation of the prompt log and the verifiability of its historical coverage. See the [Stage 4 prompt log](prompts-stage-4.md).
