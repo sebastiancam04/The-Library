@@ -570,3 +570,31 @@ te doy acceso completo realiza el prompt que te acabo de enviar
 - The original benchmark DB and CSV retained their SHA-256 hashes. The next commit publishes JMeter evidence and the initial report.
 
 ---
+
+## Commit 24 — Execution record
+
+**Model:** gpt-6.2-sol
+
+The master prompt above authorizes this work. The following text was supplied as a planned instruction for this commit.
+
+```text
+Comencemos con el Commit 24 del Stage 4 de The-Library. Consolida y valida las mediciones del baseline recopiladas mediante JMeter, respetando las concurrencias, repeticiones y condiciones experimentales establecidas en refactor.stage-4.pdf.
+
+Analiza el throughput, los percentiles p50, p95 y p99, los bytes por respuesta, la tasa de errores y la dispersión de las mediciones.
+
+Documenta los resultados en docs/benchmark-stage-4.md y selecciona exclusivamente una técnica de optimización, justificando su elección mediante la evidencia experimental obtenida.
+```
+
+**Files changed**
+
+- `docs/bench/baseline/results-c{concurrency}-run{number}.jtl` and matching dashboard directories.
+- `docs/benchmark-stage-4.md`.
+- `docs/prompts-stage-4.md`.
+
+**Validation and decisions**
+
+- Validated all 12 JMeter runs against the original JTL and dashboard statistics. All four endpoints had successful HTTP 200 responses and no failures in every official run.
+- At concurrency 50, the median p95 was 4,031.50 ms, its spread was 144.65 ms, and mean received bytes per response were 83,057. Metrics use the `GET /books` row.
+- Selected pagination. The baseline returned the entire 10,000-book catalogue and already used gzip. Pagination bounds database reads and serialization for this route. This commit publishes the evidence and hypothesis. Implementation starts in commit 25.
+
+---
