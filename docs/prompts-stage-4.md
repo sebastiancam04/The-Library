@@ -653,3 +653,34 @@ Presenta los archivos completos, explica los escenarios de prueba y verifica los
 - `gradlew test build installDist` succeeded. All seven tests passed, including the existing gRPC tests. The Gradle daemon was stopped before the next measurements.
 
 ---
+
+## Commit 27 — Execution record
+
+**Model:** gpt-6.2-sol
+
+The master prompt above authorizes this work. The following text was supplied as a planned instruction for this commit.
+
+```text
+Comencemos con el Commit 27 del Stage 4 de The-Library. Repite las mediciones de Apache Bench y JMeter utilizando las mismas condiciones experimentales del baseline.
+
+Compara los resultados Before y After mediante las medianas, mínimos, máximos, percentiles, throughput, bytes por respuesta y tasa de errores.
+
+Genera los dos gráficos requeridos por refactor.stage-4.pdf y verifica que la métrica principal presente una mejora mínima del 20% con concurrencia 50, superior a la dispersión de las mediciones.
+
+Completa el informe de rendimiento, incluyendo la interpretación de resultados, las amenazas a la validez y las conclusiones del experimento.
+```
+
+**Files changed**
+
+- `docs/bench/after/` (12 original JTLs, 12 dashboards and 12 Apache Bench outputs).
+- `docs/bench/throughput-vs-concurrency.png`, `docs/bench/p95-vs-concurrency.png`.
+- `docs/benchmark-stage-4.md` and `docs/prompts-stage-4.md`.
+
+**Validation**
+
+- Repeated the protocol on AC with the original database, OpenJDK 27 server, 512 MiB heap, unchanged plan, and CPU affinity `0x100` for the concurrency-100 JMeter client. All 24 after runs passed with zero errors.
+- At concurrency 50, JMeter's median p95 for `GET /books` fell from 4,031.50 ms to 79.00 ms (98.04%). The absolute improvement was 3,952.50 ms, above both spreads (144.65 ms before and 8.00 ms after). Average response bytes fell from 83,057 to 463.
+- JMeter throughput at concurrency 50 went from 3.39 to 3.02 requests/s in the mixed workload. The report records the change alongside the concurrent overdue requests.
+- Rendered the report to five A4 pages and checked both charts. The final audit and README update follow in commit 28.
+
+---
