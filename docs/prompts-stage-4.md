@@ -625,3 +625,31 @@ No implementes técnicas adicionales ni modificaciones innecesarias que puedan a
 - Gradle build completed successfully, including the existing tests. The next commit adds the focused pagination acceptance test.
 
 ---
+
+## Commit 26 — Execution record
+
+**Model:** gpt-6.2-sol
+
+The master prompt above authorizes this work. The following text was supplied as a planned instruction for this commit.
+
+```text
+Comencemos con el Commit 26 del Stage 4 de The-Library. Desarrolla la prueba automatizada correspondiente a la técnica de optimización implementada.
+
+Verifica los casos de aceptación establecidos en refactor.stage-4.pdf, comprueba que la prueba detecte la ausencia de la optimización y garantiza la compatibilidad con las pruebas existentes.
+
+Presenta los archivos completos, explica los escenarios de prueba y verifica los resultados mediante Gradle.
+```
+
+**Files changed**
+
+- `src/test/java/cl/ucn/disc/arqsist/library/BookPaginationTest.java`.
+- `docs/prompts-stage-4.md`.
+
+**Validation**
+
+- The test seeds 25 books in an in-memory SQLite DB and calls the REST controller over HTTP on an ephemeral port.
+- It covers defaults, ordered pages, the partial last page, the upper size bound, an out-of-range page with a large offset, malformed and out-of-range inputs, and the single-book route.
+- Temporarily returning the original full list made the test fail at the response contract assertion. The source file was restored byte for byte.
+- `gradlew test build installDist` succeeded. All seven tests passed, including the existing gRPC tests. The Gradle daemon was stopped before the next measurements.
+
+---
