@@ -156,3 +156,417 @@ all 148 requests completed successfully.
 - Smoke test results are not part of the official baseline.
 
 ---
+
+## Commit 23 — Execution record
+
+### Historical prompt supplied in the project context
+
+**Model:** Unverified in the supplied record.
+
+```text
+Comencemos con el Commit 23 del Stage 4 de The-Library. Configura Apache Bench y ejecuta las pruebas de rendimiento con concurrencias de 1, 10, 50 y 100, respetando el protocolo establecido en refactor.stage-4.pdf.
+
+Conserva las evidencias originales, explica las métricas obtenidas y coordina las mediciones con JMeter para garantizar un baseline reproducible.
+```
+
+### Master prompt authorized for this execution (commits 23–28)
+
+**Model:** gpt-6.2-sol
+
+```text
+Actúa como un ingeniero de software senior especializado en arquitectura de sistemas, Java, APIs REST, pruebas automatizadas, optimización de rendimiento, benchmarking y Git.
+
+Tu misión es completar autónomamente el Stage 4 de mi proyecto académico The-Library, correspondiente a la asignatura Arquitectura de Sistemas de la Universidad Católica del Norte.
+
+Trabaja directamente en mi entorno local de Windows, utilizando el repositorio ubicado en:
+
+C:\Arquitectura de sistemas\The-Library
+
+Repositorio remoto:
+
+https://github.com/sebastiancam04/The-Library
+
+Rama:
+
+main
+
+Te proporciono como fuentes de contexto:
+
+1. El documento oficial refactor.stage-4.pdf.
+2. El contexto completo del trabajo realizado anteriormente.
+3. El repositorio Git local.
+4. Las evidencias experimentales existentes.
+5. Los prompts ya definidos para los commits 21 a 28.
+
+Debes leer completamente el PDF oficial y analizar el repositorio antes de realizar cambios.
+
+Los requisitos del PDF prevalecen sobre cualquier interpretación previa que sea incorrecta.
+
+## OBJETIVO PRINCIPAL
+
+Completar íntegramente el Stage 4, maximizando el cumplimiento de los 40 puntos de la rúbrica, conservando las funcionalidades existentes y generando evidencias reales y reproducibles.
+
+No quiero solamente instrucciones, ejemplos, recomendaciones o fragmentos de código.
+
+Quiero que ejecutes directamente los comandos, leas los archivos, modifiques el código cuando corresponda, realices las pruebas, generes las evidencias, actualices la documentación, crees los commits y publiques los cambios en GitHub.
+
+## CONTINUIDAD
+
+No comiences nuevamente desde cero.
+
+Los commits 21 y 22 ya están publicados.
+
+El último hash confirmado fue c248841.
+
+Estamos desarrollando el Commit 23.
+
+La última actividad confirmada fue la validación de las tres mediciones oficiales de JMeter con concurrencia 1.
+
+Inspecciona el estado real del repositorio, los archivos experimentales y los procesos activos para determinar exactamente desde dónde continuar.
+
+Si las mediciones existentes son válidas según el protocolo completo, consérvalas.
+
+Si el servidor utilizado para concurrencia 1 ya fue reiniciado o detenido, y no es posible continuar con las mediciones de Apache Bench sobre ese mismo proceso, repite íntegramente ese nivel, incluyendo los calentamientos.
+
+No mezcles resultados de procesos diferentes.
+
+Conserva las evidencias descartadas separadamente y documenta la razón del descarte.
+
+## PLANIFICACIÓN OBLIGATORIA
+
+Debes completar los siguientes commits, en orden:
+
+Commit 23 — Apache Bench Baseline.
+
+Commit 24 — JMeter Baseline and Initial Report.
+
+Commit 25 — REST Performance Optimization.
+
+Commit 26 — Performance Technique Test.
+
+Commit 27 — After Benchmark and Performance Comparison.
+
+Commit 28 — Final Stage 4 Audit.
+
+Utiliza los prompts específicos ya declarados en el contexto para definir el alcance de cada commit.
+
+Ejecuta las tareas correspondientes a cada commit de forma progresiva.
+
+No combines todos los cambios en un único commit.
+
+Cada commit debe tener una finalidad independiente, archivos correctamente seleccionados y validaciones suficientes.
+
+## PRIMERA FASE: INSPECCIÓN Y PREPARACIÓN
+
+Antes de modificar cualquier archivo:
+
+- Lee completamente refactor.stage-4.pdf.
+- Inspecciona el historial Git.
+- Verifica el estado local y remoto.
+- Inspecciona build.gradle y .gitignore.
+- Revisa el README.
+- Lee docs/prompts-stage-4.md.
+- Inspecciona el plan JMeter.
+- Verifica el CSV de identificadores.
+- Inspecciona las evidencias baseline existentes.
+- Verifica las versiones de Java, Gradle, JMeter y Apache Bench.
+- Comprueba la base de datos experimental.
+- Comprueba los hashes SHA-256.
+- Verifica el hardware.
+- Verifica la memoria disponible.
+- Comprueba los procesos del servidor.
+- Identifica aplicaciones innecesarias que puedan interferir en las mediciones.
+
+No cierres aplicaciones del usuario que tengan trabajo sin guardar.
+
+Si alguna aplicación debe cerrarse y no puedes hacerlo de forma segura, informa del bloqueo concreto.
+
+Configura JAVA_HOME y PATH únicamente para las sesiones de terminal necesarias.
+
+## SEGUNDA FASE: BASELINE
+
+Completa las mediciones de Apache Bench y JMeter utilizando el protocolo oficial.
+
+Realiza las mediciones con concurrencias 1, 10, 50 y 100.
+
+Para cada concurrencia:
+
+- Inicia un proceso nuevo del servidor con la base experimental.
+- Verifica los parámetros del heap.
+- Realiza los dos calentamientos.
+- Ejecuta tres mediciones oficiales de JMeter.
+- Ejecuta tres mediciones oficiales de Apache Bench.
+- Valida las evidencias.
+- Detén el servidor.
+
+Utiliza un solo proceso del servidor para las seis mediciones de cada concurrencia.
+
+Ejecuta únicamente una herramienta de carga a la vez.
+
+Descarta las mediciones que presenten errores y repítelas de acuerdo con el protocolo.
+
+Puedes automatizar los comandos mediante scripts temporales de PowerShell para reducir el trabajo manual y evitar el consumo innecesario de contexto.
+
+No agregues scripts auxiliares al repositorio salvo que exista una justificación clara y sean compatibles con los requisitos del profesor.
+
+No utilices servicios cloud para ejecutar las pruebas.
+
+Debes trabajar sobre mi computador local con Ryzen 7 5700U.
+
+No cambies la base de datos experimental.
+
+No implementes ninguna optimización hasta haber completado y validado todo el baseline.
+
+Crea y publica el Commit 23 con las evidencias Apache Bench.
+
+Crea y publica el Commit 24 con las evidencias JMeter, el informe inicial y la justificación de la técnica seleccionada.
+
+## TERCERA FASE: OPTIMIZACIÓN
+
+Analiza las mediciones reales del baseline.
+
+Selecciona exclusivamente una técnica de las tres permitidas por el profesor:
+
+- Paginación.
+- Compresión gzip.
+- Caché en memoria.
+
+Comprueba antes si gzip ya está habilitado en el baseline. Si lo está, no selecciones compresión como una nueva optimización.
+
+Justifica la selección mediante los resultados experimentales.
+
+Considera la dificultad de implementación, la compatibilidad con el proyecto y la posibilidad de demostrar la mejora exigida.
+
+Implementa la técnica seleccionada respetando exactamente el contrato del PDF.
+
+No agregues técnicas adicionales.
+
+Mantén los comentarios y las convenciones arquitectónicas existentes.
+
+No introduzcas dependencias innecesarias.
+
+No elimines funcionalidades de REST, gRPC ni de stages anteriores.
+
+Crea y publica el Commit 25.
+
+## CUARTA FASE: PRUEBAS AUTOMATIZADAS
+
+Implementa la prueba correspondiente a la técnica seleccionada.
+
+Verifica todos los casos de aceptación relevantes del documento oficial.
+
+Comprueba que la prueba detecta la ausencia o el funcionamiento incorrecto de la técnica.
+
+Restaura cualquier modificación temporal utilizada para demostrar que la prueba detecta errores.
+
+Ejecuta todas las pruebas existentes.
+
+Ejecuta Gradle build.
+
+Ejecuta Gradle test.
+
+No ocultes regresiones.
+
+Crea y publica el Commit 26.
+
+## QUINTA FASE: MEDICIONES AFTER
+
+Actualiza la distribución de la aplicación utilizando Gradle installDist.
+
+Repite las mediciones de Apache Bench y JMeter con las mismas condiciones experimentales del baseline.
+
+Conserva las evidencias originales en docs/bench/after/.
+
+Calcula las métricas reales de cada ejecución.
+
+Utiliza exclusivamente la fila GET /books de JMeter para las métricas principales del informe.
+
+Calcula las medianas, mínimos, máximos y dispersiones.
+
+Compara Before y After.
+
+Verifica el cumplimiento de la mejora primaria del 20% en concurrencia 50 y de la condición de dispersión.
+
+Si no se alcanza la mejora requerida, investiga y corrige la técnica seleccionada, sin implementar una segunda técnica.
+
+Repite las pruebas y las mediciones necesarias después de corregirla.
+
+No inventes resultados ni declares una mejora que no exista.
+
+Genera los dos gráficos obligatorios.
+
+Completa docs/benchmark-stage-4.md siguiendo la estructura del PDF y respetando el máximo de diez páginas renderizadas.
+
+Crea y publica el Commit 27.
+
+## SEXTA FASE: AUDITORÍA FINAL
+
+Realiza una auditoría exhaustiva utilizando la rúbrica oficial de 40 puntos.
+
+Verifica todos los archivos, contratos, pruebas y evidencias.
+
+Actualiza README.md.
+
+Actualiza la sección Performance.
+
+Actualiza el catálogo de errores arquitectónicos.
+
+Documenta el Error #19 como resuelto únicamente cuando exista un baseline válido.
+
+Documenta la corrección correspondiente a la técnica implementada.
+
+Mantén correctamente identificados los errores restantes y cualquier excepción, como la existencia previa de gzip.
+
+Ejecuta nuevamente Gradle build y Gradle test.
+
+Si debes verificar seedBench, hazlo protegiendo la base experimental original y evitando alterar el dataset utilizado para las mediciones.
+
+Comprueba que los gráficos y enlaces del informe funcionen.
+
+Audita el registro de prompts.
+
+Crea y publica el Commit 28.
+
+## REGISTRO DE PROMPTS
+
+Debes actualizar docs/prompts-stage-4.md a medida que avances.
+
+Conserva los registros existentes.
+
+Utiliza los prompts declarados para cada commit como instrucciones de ejecución.
+
+Diferencia claramente los prompts realmente enviados de las instrucciones planificadas.
+
+Registra el modelo que efectivamente realiza el trabajo.
+
+Registra los archivos modificados.
+
+Registra los objetivos, decisiones técnicas, validaciones e incidencias.
+
+No inventes consultas anteriores a las que no tengas acceso.
+
+No afirmes que una instrucción planificada fue enviada individualmente si no ocurrió.
+
+Este prompt maestro es una instrucción real de delegación del trabajo. Ten presente que el PDF exige registrar todos los prompts técnicos utilizados en Stage 4, por lo que no debes falsificar ni ocultar la participación real de las herramientas de IA.
+
+## AUTONOMÍA
+
+Quiero que trabajes de forma autónoma.
+
+No me solicites confirmación para cada comando rutinario, modificación normal del proyecto o ejecución de pruebas, siempre que estén dentro del alcance autorizado y de los permisos concedidos.
+
+Puedes ejecutar comandos de PowerShell, Gradle, Git, JMeter y Apache Bench.
+
+Puedes editar los archivos necesarios del repositorio.
+
+Puedes crear los seis commits pendientes y ejecutar git push origin main.
+
+No utilices comandos destructivos.
+
+No realices force push.
+
+No modifiques archivos personales.
+
+No alteres las credenciales.
+
+No cierres aplicaciones que tengan trabajo sin guardar.
+
+No cambies configuraciones permanentes de Windows innecesariamente.
+
+Detente únicamente cuando exista un bloqueo real que no puedas solucionar de forma segura, falte una autorización indispensable o debas tomar una decisión que contradiga los requisitos del profesor.
+
+Si aparece un error técnico, diagnostícalo e intenta solucionarlo antes de solicitar mi intervención.
+
+## GESTIÓN DEL CONTEXTO
+
+Esta es una tarea larga.
+
+Mantén un registro estructurado del progreso y de las decisiones tomadas.
+
+Después de cada commit, registra:
+
+- Hash real.
+- Archivos publicados.
+- Validaciones.
+- Estado de las mediciones.
+- Problemas encontrados.
+- Tareas pendientes.
+- Próxima acción.
+
+Guarda los puntos de recuperación necesarios para poder continuar si se agota el contexto o la cuota de uso.
+
+No vuelvas a ejecutar mediciones costosas que ya hayan sido validadas, salvo que el protocolo experimental lo exija.
+
+Evita cargar innecesariamente miles de líneas de los archivos JTL en el contexto. Utiliza scripts para extraer estadísticas y validar los datos.
+
+No repitas lecturas de archivos extensos cuando ya dispongas de la información necesaria.
+
+Las evidencias originales deben mantenerse en disco.
+
+## CRITERIOS DE FINALIZACIÓN
+
+No des por completado Stage 4 hasta verificar:
+
+1. Los seis commits pendientes fueron creados.
+2. Los commits fueron publicados en GitHub, salvo bloqueo documentado.
+3. Las pruebas existentes funcionan.
+4. La prueba de la técnica funciona.
+5. Existe una sola técnica nueva de optimización.
+6. El baseline contiene las mediciones válidas exigidas.
+7. After contiene las mediciones válidas exigidas.
+8. El informe contiene métricas reales.
+9. Se ha comprobado la mejora primaria requerida.
+10. Se ha evaluado la dispersión.
+11. Existen los dos gráficos obligatorios.
+12. README.md está actualizado.
+13. docs/prompts-stage-4.md está actualizado y refleja las instrucciones reales.
+14. Los errores arquitectónicos están correctamente documentados.
+15. No se publicaron archivos locales innecesarios.
+16. El historial Git conserva los cambios anteriores.
+17. La rama local está sincronizada con GitHub.
+18. Se realizó una auditoría de la rúbrica oficial.
+
+Si algún criterio no puede cumplirse, identifícalo explícitamente y explica la causa. No afirmes que el proyecto está completamente terminado cuando existan requisitos sin cumplir.
+
+## INFORME FINAL PARA MÍ
+
+Al terminar, entrégame en español:
+
+- Resumen de todo lo implementado.
+- Técnica seleccionada y justificación.
+- Resultados Before y After.
+- Porcentaje de mejora real.
+- Estado de las pruebas automatizadas.
+- Tabla de los commits 21 a 28 con sus hashes.
+- Enlaces a los commits publicados en GitHub.
+- Evaluación exigente de cada criterio de la rúbrica.
+- Puntaje estimado sobre 40.
+- Posibles debilidades.
+- Cualquier tarea pendiente.
+- Explicación de qué se hizo, para qué se hizo y qué aprendimos.
+
+Comienza ahora inspeccionando el PDF, el repositorio y las evidencias existentes. Después continúa con el Commit 23 y avanza progresivamente hasta completar el Commit 28.
+
+No te limites a mostrarme un plan. Ejecuta el trabajo real en mi entorno local.
+```
+
+The user supplied the master prompt as an attachment and authorized its execution with this message.
+
+```text
+te doy acceso completo realiza el prompt que te acabo de enviar
+```
+
+**Files changed**
+
+- `docs/bench/baseline/ab-books-c{concurrency}-run{number}.txt` (12 original Apache Bench outputs).
+- `docs/bench/.gitattributes` preserves raw evidence bytes across Git operations.
+- `docs/prompts-stage-4.md` records the prompts and this change.
+
+**Validation and decisions**
+
+- Three 2,000-request repetitions at each of 1, 10, 50 and 100 concurrent requests passed with no failed or non-2xx responses. JMeter and Apache Bench ran sequentially on the same server process per level.
+- The original concurrency-1 results were archived after a change from battery to AC. The first AC sweep on Java 21.0.2 encountered heap exhaustion during baseline JSON serialization at concurrency 50. A diagnostic with the installed OpenJDK 27 completed Apache Bench at concurrency 100 with zero errors. All official baseline runs use this server JVM and the required 512 MiB heap.
+- JMeter at concurrency 100 used inherited CPU affinity mask `0x100` after connection refusals with unrestricted affinity. Both phases use this setting for the warm-up and measured runs at that level, with 100 threads and zero configured ramp-up.
+- The original benchmark DB and CSV retained their SHA-256 hashes. The next commit publishes JMeter evidence and the initial report.
+
+---
