@@ -6,6 +6,7 @@ package cl.ucn.disc.arqsist.library.service;
 
 import cl.ucn.disc.arqsist.library.dao.BookDao;
 import cl.ucn.disc.arqsist.library.model.Book;
+import cl.ucn.disc.arqsist.library.model.Page;
 
 import java.util.List;
 
@@ -35,6 +36,27 @@ public final class BookService {
      */
     public List<Book> listAll() {
         return dao.findAll();
+    }
+
+    /**
+     * Returns a page of the catalogue.
+     *
+     * @param page one-based page number.
+     * @param size number of items per page, from 1 to 100.
+     * @return the catalogue slice and pagination metadata.
+     * @throws IllegalArgumentException if the page or size is outside its range.
+     */
+    public Page<Book> listPage(int page, int size) {
+        if (page < 1) {
+            throw new IllegalArgumentException("page must be >= 1");
+        }
+        if (size < 1 || size > 100) {
+            throw new IllegalArgumentException("size must be between 1 and 100");
+        }
+
+        long offset = (long) (page - 1) * size;
+        long total = dao.count();
+        return new Page<>(dao.listPage(offset, size), page, size, total);
     }
 
     /**

@@ -146,7 +146,9 @@ class LibraryApp {
     }
 
     async loadBooks() {
-        this.books = await Api.get('/books');
+        const page = await Api.get('/books?page=1&size=100');
+        this.books = page.items;
+        this.bookTotal = page.total;
 
         document.getElementById('books-body').innerHTML =
             this.books.length
@@ -311,7 +313,7 @@ class LibraryApp {
 
     updateStats() {
         document.getElementById('stat-books').textContent =
-            this.books.length;
+            this.bookTotal ?? this.books.length;
 
         document.getElementById('stat-members').textContent =
             this.members.length;

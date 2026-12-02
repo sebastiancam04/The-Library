@@ -598,3 +598,30 @@ Documenta los resultados en docs/benchmark-stage-4.md y selecciona exclusivament
 - Selected pagination. The baseline returned the entire 10,000-book catalogue and already used gzip. Pagination bounds database reads and serialization for this route. This commit publishes the evidence and hypothesis. Implementation starts in commit 25.
 
 ---
+
+## Commit 25 — Execution record
+
+**Model:** gpt-6.2-sol
+
+The master prompt above authorizes this work. The following text was supplied as a planned instruction for this commit.
+
+```text
+Comencemos con el Commit 25 del Stage 4 de The-Library. Basándonos en los resultados del baseline y en refactor.stage-4.pdf, implementa exclusivamente la técnica de optimización seleccionada en el Commit 24.
+
+Presenta los archivos completos, explica las decisiones arquitectónicas y verifica el cumplimiento del contrato establecido por el profesor, manteniendo la compatibilidad con las funcionalidades existentes.
+
+No implementes técnicas adicionales ni modificaciones innecesarias que puedan alterar la validez de las mediciones experimentales.
+```
+
+**Files changed**
+
+- `BookDao.java`, `BookService.java`, `Page.java`, and `BookController.java` under `src/main/java/cl/ucn/disc/arqsist/library/`.
+- `src/main/resources/public/app.js` and `docs/prompts-stage-4.md`.
+
+**Implementation and validation**
+
+- The book DAO uses an ID-ordered SQL limit and offset and a separate count. The service validates the bounds and uses a long offset. The controller defaults to page 1 and size 20. The existing error handler maps invalid page and size inputs to HTTP 400.
+- The browser requests up to 100 books and displays the full count from the returned metadata. The single-book route retains its existing contract.
+- Gradle build completed successfully, including the existing tests. The next commit adds the focused pagination acceptance test.
+
+---
