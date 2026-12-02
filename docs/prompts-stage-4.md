@@ -169,6 +169,117 @@ Comencemos con el Commit 23 del Stage 4 de The-Library. Configura Apache Bench y
 Conserva las evidencias originales, explica las métricas obtenidas y coordina las mediciones con JMeter para garantizar un baseline reproducible.
 ```
 
+### Historical baseline diagnostics recovered from the Stage 4 chat
+
+**Model:** ChatGPT, exact model ID unavailable in the retrieved history.
+
+**Files changed:** None. The user supplied terminal output for validating the first C1 JMeter series.
+
+```text
+PS C:\Arquitectura de sistemas\The-Library> foreach ($run in 1..3) {
+>>     Write-Host "`n========== C1 RUN $run ==========" -ForegroundColor Cyan
+>>
+>>     $stats = Get-Content ".\docs\bench\baseline\report-c1-run$run\statistics.json" -Raw | ConvertFrom-Json
+>>
+>>     $stats.'GET /books' | Format-List
+>>
+>>     $results = Import-Csv ".\docs\bench\baseline\results-c1-run$run.jtl"
+>>
+>>     $errors = @($results | Where-Object { $_.success -ne 'true' }).Count
+>>
+>>     $books = $results | Where-Object { $_.label -eq 'GET /books' }
+>>
+>>     $avgBytes = ($books | Measure-Object -Property bytes -Average).Average
+>>
+>>     Write-Host "Total errors: $errors"
+>>     Write-Host "Average received bytes GET /books: $avgBytes"
+>> }
+
+========== C1 RUN 1 ==========
+
+
+transaction          : GET /books
+sampleCount          : 311
+errorCount           : 0
+errorPct             : 0,0
+meanResTime          : 41,96463022508034
+medianResTime        : 42,0
+minResTime           : 35,0
+maxResTime           : 102,0
+pct1ResTime          : 45,0
+pct2ResTime          : 48,0
+pct3ResTime          : 59,639999999999986
+throughput           : 5,21479593547738
+receivedKBytesPerSec : 422,9739316532664
+sentKBytesPerSec     : 0,7333306784265066
+
+
+
+Total errors: 0
+Average received bytes GET /books: 83057
+
+========== C1 RUN 2 ==========
+
+
+transaction          : GET /books
+sampleCount          : 308
+errorCount           : 0
+errorPct             : 0,0
+meanResTime          : 42,30194805194802
+medianResTime        : 42,0
+minResTime           : 34,0
+maxResTime           : 98,0
+pct1ResTime          : 45,0
+pct2ResTime          : 50,0
+pct3ResTime          : 57,910000000000025
+throughput           : 5,1606849636406285
+receivedKBytesPerSec : 418,5849717041989
+sentKBytesPerSec     : 0,7257213230119633
+
+
+
+Total errors: 0
+Average received bytes GET /books: 83057
+
+========== C1 RUN 3 ==========
+
+
+transaction          : GET /books
+sampleCount          : 308
+errorCount           : 0
+errorPct             : 0,0
+meanResTime          : 43,41883116883118
+medianResTime        : 42,0
+minResTime           : 38,0
+maxResTime           : 88,0
+pct1ResTime          : 48,10000000000002
+pct2ResTime          : 54,0
+pct3ResTime          : 64,82000000000005
+throughput           : 5,157573930808131
+receivedKBytesPerSec : 418,33263473743256
+sentKBytesPerSec     : 0,7252838340198935
+
+
+
+Total errors: 0
+Average received bytes GET /books: 83057
+PS C:\Arquitectura de sistemas\The-Library>
+```
+
+### Historical planning prompts recovered from the Stage 4 chat
+
+**Model:** ChatGPT, exact model ID unavailable in the retrieved history.
+
+**Files changed:** None. These messages requested planning and a handoff.
+
+```text
+antes de seguir dame todos los commits que tenemmos que hacer con su prompt respectivo
+```
+
+```text
+dame un contexto gigante de todol lo que hemos hehco ya que este chat no me deja cambiar el modelo, y de paso dame el prompt para que codex trabaje
+```
+
 ### Master prompt authorized for this execution (commits 23–28)
 
 **Model:** gpt-6.2-sol
@@ -682,5 +793,34 @@ Completa el informe de rendimiento, incluyendo la interpretación de resultados,
 - At concurrency 50, JMeter's median p95 for `GET /books` fell from 4,031.50 ms to 79.00 ms (98.04%). The absolute improvement was 3,952.50 ms, above both spreads (144.65 ms before and 8.00 ms after). Average response bytes fell from 83,057 to 463.
 - JMeter throughput at concurrency 50 went from 3.39 to 3.02 requests/s in the mixed workload. The report records the change alongside the concurrent overdue requests.
 - Rendered the report to five A4 pages and checked both charts. The final audit and README update follow in commit 28.
+
+---
+
+## Commit 28 — Execution record
+
+**Model:** gpt-6.2-sol
+
+The master prompt above authorizes this work. The following text was supplied as a planned instruction for this commit.
+
+```text
+Comencemos con el Commit 28, correspondiente a la auditoría final del Stage 4 de The-Library.
+
+Revisa exhaustivamente la implementación, las evidencias experimentales y el cumplimiento de la rúbrica de 40 puntos establecida en refactor.stage-4.pdf.
+
+Actualiza el README, verifica el registro completo y literal de prompts, los errores arquitectónicos, las pruebas automatizadas y el informe de rendimiento.
+
+Identifica posibles omisiones, evalúa el proyecto de manera exigente según la rúbrica del profesor y prepara el cierre definitivo del Stage 4 sin introducir cambios innecesarios.
+```
+
+**Files changed**
+
+- `README.md`, `docs/stage-4-audit.md`, and `docs/prompts-stage-4.md`.
+
+**Final verification**
+
+- The installed app passed all eight acceptance cases on the original 10,000-book fixture. The browser displayed 100 catalogue rows and a total of 10,000.
+- Gradle `build` and `test` succeeded. The isolated `seedBench` audit verified the row counts and CSV without changing the experimental fixture.
+- The audit records the statuses of errors #19 through #22, the 48 measured runs, the report and links, and the rubric criteria.
+- Earlier prompt records were preserved. Relevant planning and diagnostic messages recovered from the previous Stage 4 chat were added as historical entries. The retrieved history did not identify the exact model or establish complete coverage for that earlier work.
 
 ---

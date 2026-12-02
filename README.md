@@ -103,7 +103,7 @@ and members.
 
 | Method | Path                         | Description                                     |
 |--------|------------------------------|-------------------------------------------------|
-| GET    | `/books`                     | List all books                                  |
+| GET    | `/books?page=1&size=20`      | List a page of books in ascending ID order        |
 | POST   | `/books`                     | Add a book `{title, author, isbn, totalCopies}` |
 | GET    | `/books/{id}`                | Get one book                                    |
 | GET    | `/members`                   | List all members                                |
@@ -153,6 +153,16 @@ Reserve and then fulfill a reservation:
 curl -X POST "http://localhost:7070/reservations?memberId=1&bookId=1"
 curl -X POST http://localhost:7070/reservations/1/fulfill
 ```
+
+## Performance
+
+`GET /books` returns `items`, `page`, `size`, and `total`. It defaults to page 1 and size 20, caps size at 100, and returns HTTP 400 for invalid inputs. Pages beyond the catalogue have empty `items` and retain the total. The browser requests the first 100 books and shows the total catalogue size.
+
+At concurrency 50, JMeter recorded a decrease in median p95 from **4,031.50 ms to 79.00 ms (98.04%)** for `GET /books`. Median received bytes fell from 83,057 to 463. The mixed-plan throughput at that level was 3.39 RPS before and 3.02 RPS after. All 48 measured runs completed with zero errors.
+
+To reproduce the experiment, generate the synthetic benchmark database and CSV once with `./gradlew seedBench`. Build the distribution with `./gradlew installDist` and stop the Gradle daemon with `./gradlew --stop`. Set `DB_URL=jdbc:sqlite:database-bench.db` for the server. The Windows measurements used OpenJDK 27 for the server and a fixed 512 MiB heap. Use the same dataset and settings for both phases and follow the [measurement protocol and report](docs/benchmark-stage-4.md).
+
+See the [baseline evidence](docs/bench/baseline/), [after evidence](docs/bench/after/), and [Stage 4 audit](docs/stage-4-audit.md).
 
 ## Build & tests
 
