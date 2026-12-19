@@ -61,3 +61,60 @@ A JVM failure stops both APIs. App.java wires both servers and mounts classpath 
 | Member server | `library` |
 | Library database | `library-data` volume under /data in `library` |
 | Member CLI | `member-client` on demand |
+
+## A3. Application components
+
+```plantuml
+@startuml
+!include <C4/C4_Component>
+skinparam nodesep 70
+skinparam ranksep 90
+title Level 3 | The Library application JVM
+Container(ui, "Browser UI", "JavaScript", "Submits circulation and catalogue requests.")
+Container(cli, "Member CLI", "Java 21", "Reads member records.")
+Container_Boundary(server, "Application JVM | Java 21") {
+ Component(web, "REST controllers", "Javalin handlers", "Translate requests and responses.")
+ Component(adapter, "Member adapter", "grpc-java", "Maps protobuf messages.")
+ Component(res, "ReservationService", "Java", "Reserves and fulfils requests.")
+ Component(loan, "LoanService", "Java", "Checks books out and processes returns.")
+ Component(member, "MemberService", "Java", "Registers and searches members.")
+ Component(book, "BookService", "Java", "Manages stock and catalogue pages.")
+ Component(policy, "LoanPolicy", "Java", "Defines due dates and fees.")
+ Component(rd, "ReservationDao", "ORMLite", "Stores reservations.")
+ Component(ld, "LoanDao", "ORMLite", "Stores loans.")
+ Component(md, "MemberDao", "ORMLite", "Stores member records.")
+ Component(bd, "BookDao", "ORMLite", "Stores and pages books.")
+ Component(access, "Database access", "BaseDao, ORMLite, JDBC", "Uses the connection source supplied by Database.")
+}
+ContainerDb(db, "Library database", "SQLite", "Persists library records.")
+Rel(ui,web,"Requests records","HTTP / JSON 7070")
+Rel(cli,adapter,"Lists and reads members","gRPC / protobuf 50051")
+Rel(adapter,member,"Calls member operations","Java")
+Rel(web,res,"Reserves or fulfils","Java")
+Rel(web,loan,"Checks out or returns","Java")
+Rel_D(web,member,"Registers or lists","Java")
+Rel_D(web,book,"Adds or lists","Java")
+Rel(member,md,"Queries and inserts","Java")
+Rel(res,rd,"Saves and fulfils","Java")
+Rel_D(res,ld,"Creates a loan","Java")
+Rel_D(res,md,"Looks up borrower","Java")
+Rel_D(res,book,"Finds and borrows","Java")
+Rel(res,policy,"Gets due date","Java")
+Rel(loan,md,"Looks up borrower","Java")
+Rel(loan,ld,"Creates and updates","Java")
+Rel_D(loan,book,"Borrows and returns","Java")
+Rel(loan,policy,"Reads fee and due date","Java")
+Rel(book,bd,"Queries and updates","Java")
+Rel(rd,access,"Persists reservations","ORMLite")
+Rel(ld,access,"Persists loans","ORMLite")
+Rel(md,access,"Persists members","ORMLite")
+Rel(bd,access,"Persists stock","ORMLite")
+Rel(access,db,"Reads and writes","JDBC / local file")
+SHOW_LEGEND()
+@enduml
+```
+
+ReservationService has the most connections (1 incoming, 5 outgoing). The controllers, LoanService and database access each have five.
+In `src/main/java/cl/ucn/disc/arqsist/library/service/`, LoanService.java:68 (checkout) and ReservationService.java:80 (reserve) both read MemberDao.findById directly.
+ReservationService.fulfill also writes via LoanDao.create (line 148).
+Both services change stock through BookService and calculate due dates with LoanPolicy.
