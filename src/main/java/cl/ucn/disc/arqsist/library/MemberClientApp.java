@@ -30,8 +30,10 @@ public final class MemberClientApp {
      * @param args the member IDs to read
      */
     public static void main(String[] args) {
+        String targetHost = System.getenv().getOrDefault("GRPC_TARGET_HOST", MemberGrpcService.HOST);
+        log.info("GRPC_TARGET_HOST={}", targetHost);
         // try-with-resources closes the channel before a catch block runs.
-        try (MemberClient client = new MemberClient(MemberGrpcService.HOST, MemberGrpcService.PORT)) {
+        try (MemberClient client = new MemberClient(targetHost, MemberGrpcService.PORT)) {
             // List every member that the server has.
             for (Member member : client.findAll()) {
                 log.info("member {}: {} <{}>", member.getId(), member.getName(), member.getEmail());
