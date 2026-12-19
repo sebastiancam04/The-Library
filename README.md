@@ -160,7 +160,7 @@ curl -X POST http://localhost:7070/reservations/1/fulfill
 
 At concurrency 50, JMeter recorded a decrease in median p95 from **4,031.50 ms to 79.00 ms (98.04%)** for `GET /books`. Median received bytes fell from 83,057 to 463. The mixed-plan throughput at that level was 3.39 RPS before and 3.02 RPS after. All 48 measured runs completed with zero errors.
 
-To reproduce the experiment, generate the synthetic benchmark database and CSV once with `./gradlew seedBench`. Build the distribution with `./gradlew installDist` and stop the Gradle daemon with `./gradlew --stop`. Set `DB_URL=jdbc:sqlite:database-bench.db` for the server. The Windows measurements used OpenJDK 27 for the server and a fixed 512 MiB heap. Use the same dataset and settings for both phases and follow the [measurement protocol and report](docs/benchmark-stage-4.md).
+To reproduce the experiment, generate the synthetic benchmark database and CSV once with `./gradlew seedBench`. Build the distribution with `./gradlew installDist` and stop the Gradle daemon with `./gradlew --stop`. Set `DB_PATH=database-bench.db` for the server. The Windows measurements used OpenJDK 27 for the server and a fixed 512 MiB heap. Use the same dataset and settings for both phases and follow the [measurement protocol and report](docs/benchmark-stage-4.md).
 
 See the [baseline evidence](docs/bench/baseline/), [after evidence](docs/bench/after/), and [Stage 4 audit](docs/stage-4-audit.md).
 
@@ -268,3 +268,39 @@ Run the full project build:
 
 The integration tests use SQLite in memory and
 gRPC in-process transport.
+
+## Docker
+
+Use Docker Compose v2 with Linux containers. Run these commands in the project root.
+
+| Task | Command |
+|---|---|
+| Build and start the server | `docker compose up -d --build` |
+| Check server health | `docker compose ps` |
+| Follow the server log | `docker compose logs -f library` |
+| List all members | `docker compose run --rm member-client` |
+| List all members, then read IDs 1 and 2 | `docker compose run --rm member-client 1 2` |
+| Stop the system | `docker compose down` |
+
+Open http://localhost:7070 after the server becomes healthy.
+The client runs only on request. It uses the same image as the server.
+
+The `library-data` volume stores the SQLite file in `/data`.
+The volume keeps the data when you stop and remove the containers.
+**Warning.** The command `docker compose down -v` permanently deletes the project volume and its data.
+
+| Variable | Local default | Image default | Compose value |
+|---|---|---|---|
+| `DB_PATH` | `database.db` | `/data/database.db` | `/data/database.db` |
+| `GRPC_BIND_HOST` | `127.0.0.1` | `0.0.0.0` | `0.0.0.0` |
+| `GRPC_TARGET_HOST` | `127.0.0.1` | `127.0.0.1` | `library` for the client |
+
+The gRPC server has no TLS or authentication.
+Compose publishes port 50051 only on the host loopback address.
+Port 7070 accepts HTTP connections on all host interfaces. Use a trusted network.
+
+Docker 29.10.2 reports 141 MB of content and 490 MB of disk usage for `library:stage5`.
+Run `docker image ls library:stage5` to check both values.
+The eight exported layers total 336.4 MB after decompression. Both image measurements are below 400 MB.
+The local disk usage exceeds 400 MB. It includes storage overhead and differs from the image payload.
+See the [acceptance checks](docs/prompts-stage-5.md#acceptance-checks).
